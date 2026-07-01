@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geschichte Abitur – Vokabelkarten</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Geschichte Abitur – Vokabelkarten</h1>
+    <p class="subtitle">Leitfragen des mündlichen Abiturs · kurze &amp; präzise Antworten</p>
+  </header>
+
+  <main class="app-main">
+
+    <section id="setup-screen" class="screen">
+      <h2>Themen auswählen</h2>
+      <div id="chapter-list" class="chapter-list"></div>
+      <div class="setup-actions">
+        <label class="checkbox-row">
+          <input type="checkbox" id="shuffle-toggle" checked>
+          Karten mischen
+        </label>
+        <button id="start-btn" class="btn btn-primary">Karteikarten starten</button>
+      </div>
+    </section>
+
+    <section id="study-screen" class="screen hidden">
+      <div class="progress-bar-wrap">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <div class="stats-row">
+        <span id="progress-label">Karte 1 / 1</span>
+        <span class="stats-right">
+          <span class="badge badge-correct">✓ <span id="correct-count">0</span></span>
+          <span class="badge badge-wrong">✕ <span id="wrong-count">0</span></span>
+        </span>
+      </div>
+
+      <div id="card" class="card">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-chapter" id="card-chapter"></div>
+            <div class="card-question" id="card-question"></div>
+            <div class="card-hint">Tippen zum Umdrehen</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="answer-block">
+              <h3>Kurze Antwort</h3>
+              <p id="card-short"></p>
+            </div>
+            <div class="answer-block">
+              <h3>Präzise Antwort</h3>
+              <p id="card-precise"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="flip-btn" class="btn btn-secondary">Karte umdrehen</button>
+        <div id="grade-buttons" class="grade-buttons hidden">
+          <button id="wrong-btn" class="btn btn-wrong">✕ Falsch</button>
+          <button id="correct-btn" class="btn btn-correct">✓ Richtig</button>
+        </div>
+      </div>
+
+      <div class="secondary-actions">
+        <button id="quit-btn" class="btn btn-link">Zur Themenauswahl</button>
+      </div>
+    </section>
+
+    <section id="summary-screen" class="screen hidden">
+      <h2>Runde abgeschlossen 🎉</h2>
+      <p id="summary-text" class="summary-text"></p>
+      <div class="summary-actions">
+        <button id="repeat-wrong-btn" class="btn btn-primary hidden">Falsche wiederholen</button>
+        <button id="restart-all-btn" class="btn btn-secondary">Alle nochmal</button>
+        <button id="back-to-setup-btn" class="btn btn-link">Zur Themenauswahl</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Erstellt aus den Leitfragen des mündlichen Abiturs · Geschichte</p>
+  </footer>
+
+  <script src="cards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
